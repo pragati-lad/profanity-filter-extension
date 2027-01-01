@@ -56,4 +56,4 @@ Requires your own Claude API key. All non-AI features work fully offline.
 
 ---
 
-**shuuu!** — Less cuss, more hush.
+*shuuuuuu...............*
