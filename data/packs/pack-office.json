@@ -1,0 +1,15 @@
+{
+  "id": "office",
+  "name": "Office / Professional",
+  "description": "Filters strong profanity and slurs while allowing mild expressions common in professional settings.",
+  "strength": 2,
+  "filterMode": "censor",
+  "additionalWords": [
+    {"word": "backstabber", "severity": 2, "variants": ["backstabb3r"], "substitute": "untrustworthy"},
+    {"word": "brownnoser", "severity": 2, "variants": ["brownnos3r"], "substitute": "sycophant"},
+    {"word": "sycophant", "severity": 1, "variants": [], "substitute": "flatterer"},
+    {"word": "deadweight", "severity": 2, "variants": ["d3adweight"], "substitute": "underperformer"},
+    {"word": "toxic", "severity": 1, "variants": ["t0xic"], "substitute": "unhealthy"},
+    {"word": "incompetent", "severity": 1, "variants": ["incomp3tent"], "substitute": "struggling"}
+  ]
+}

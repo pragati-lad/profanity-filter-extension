@@ -1,0 +1,32 @@
+/* Profanity Filter - Content Styles */
+
+/* Blur mode: text is blurred until clicked */
+.pf-blur {
+  filter: blur(4px);
+  transition: filter 0.3s ease;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 2px;
+  padding: 0 1px;
+  background: rgba(255, 0, 0, 0.05);
+}
+
+.pf-blur:hover {
+  filter: blur(2px);
+  background: rgba(255, 0, 0, 0.1);
+}
+
+/* Remove mode: completely hidden */
+.pf-hidden {
+  display: none !important;
+}
+
+/* Filtered spans - minimal styling to not break page layout */
+[data-pf-filtered] {
+  /* Inherit all text properties from parent */
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profanity Filter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- PIN Lock Screen -->
+  <div id="pin-screen" class="pin-screen hidden">
+    <div class="pin-header">
+      <div class="pin-icon">🔒</div>
+      <h2>Parental Lock</h2>
+      <p>Enter PIN to access settings</p>
+    </div>
+    <div class="pin-input-group">
+      <input type="password" id="pin-input" maxlength="6" placeholder="Enter PIN" autocomplete="off">
+      <button id="pin-submit" class="btn btn-primary">Unlock</button>
+    </div>
+    <div id="pin-error" class="pin-error hidden">Incorrect PIN</div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="app">
+    <!-- Tab Bar -->
+    <nav class="tab-bar">
+      <button class="tab active" data-tab="shield" title="Filter Mode">
+        <span class="tab-icon">🛡️</span>
+        <span class="tab-label">Shield</span>
+      </button>
+      <button class="tab" data-tab="words" title="Word Lists">
+        <span class="tab-icon">📝</span>
+        <span class="tab-label">Words</span>
+      </button>
+      <button class="tab" data-tab="globe" title="Sites">
+        <span class="tab-icon">🌐</span>
+        <span class="tab-label">Sites</span>
+      </button>
+      <button class="tab" data-tab="bot" title="AI Features">
+        <span class="tab-icon">🤖</span>
+        <span class="tab-label">AI</span>
+      </button>
+      <button class="tab" data-tab="gear" title="Settings">
+        <span class="tab-icon">⚙️</span>
+        <span class="tab-label">Settings</span>
+      </button>
+    </nav>
+
+    <!-- Tab Panels -->
+    <div class="tab-panels">
+
+      <!-- Shield Tab: Mode & Strength -->
+      <div class="panel active" id="panel-shield">
+        <div class="section">
+          <h3>Filter Mode</h3>
+          <div class="mode-grid">
+            <button class="mode-btn active" data-mode="censor">
+              <span class="mode-icon">✱✱✱</span>
+              <span class="mode-name">Censor</span>
+              <span class="mode-desc">f**k</span>
+            </button>
+            <button class="mode-btn" data-mode="blur">
+              <span class="mode-icon">👁️</span>
+              <span class="mode-name">Blur</span>
+              <span class="mode-desc">Blurred text</span>
+            </button>
+            <button class="mode-btn" data-mode="replace">
+              <span class="mode-icon">🔄</span>
+              <span class="mode-name">Replace</span>
+              <span class="mode-desc">fudge</span>
+            </button>
+            <button class="mode-btn" data-mode="remove">
+              <span class="mode-icon">🗑️</span>
+              <span class="mode-name">Remove</span>
+              <span class="mode-desc">Hidden</span>
+            </button>
+            <button class="mode-btn" data-mode="emoji">
+              <span class="mode-icon">🤐</span>
+              <span class="mode-name">Emoji</span>
+              <span class="mode-desc">🤬🙊</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Filter Strength</h3>
+          <div class="strength-control">
+            <input type="range" id="strength-slider" min="1" max="3" value="2" step="1">
+            <div class="strength-labels">
+              <span class="strength-label" data-val="1">Strict</span>
+              <span class="strength-label active" data-val="2">Moderate</span>
+              <span class="strength-label" data-val="3">Light</span>
+            </div>
+            <p class="strength-desc" id="strength-desc">Filters moderate and severe profanity</p>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Filter Packs</h3>
+          <div class="pack-list">
+            <label class="pack-item">
+              <input type="checkbox" data-pack="family"> Family Friendly
+              <span class="pack-badge">Strictest</span>
+            </label>
+            <label class="pack-item">
+              <input type="checkbox" data-pack="office"> Office / Professional
+              <span class="pack-badge">Balanced</span>
+            </label>
+            <label class="pack-item">
+              <input type="checkbox" data-pack="classroom"> Classroom / School
+              <span class="pack-badge">Youth</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Words Tab: Custom Words & Allowlist -->
+      <div class="panel" id="panel-words">
+        <div class="sub-tabs">
+          <button class="sub-tab active" data-subtab="custom">Custom Words</button>
+          <button class="sub-tab" data-subtab="allowlist">Allowlist</button>
+        </div>
+
+        <div class="sub-panel active" id="subpanel-custom">
+          <div class="add-word-form">
+            <input type="text" id="new-word" placeholder="Add word to filter..." autocomplete="off">
+            <select id="new-word-severity">
+              <option value="1">Mild</option>
+              <option value="2">Moderate</option>
+              <option value="3" selected>Severe</option>
+            </select>
+            <button id="add-word-btn" class="btn btn-primary btn-sm">Add</button>
+          </div>
+          <div class="word-list" id="custom-word-list">
+            <div class="empty-state">No custom words added yet</div>
+          </div>
+        </div>
+
+        <div class="sub-panel" id="subpanel-allowlist">
+          <div class="add-word-form">
+            <input type="text" id="new-allow" placeholder="Add word to never filter..." autocomplete="off">
+            <button id="add-allow-btn" class="btn btn-primary btn-sm">Add</button>
+          </div>
+          <div class="word-list" id="allow-word-list">
+            <div class="empty-state">No custom allowlist words</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Globe Tab: Per-Site Controls -->
+      <div class="panel" id="panel-globe">
+        <div class="section">
+          <div class="current-site" id="current-site-section">
+            <h3>Current Site</h3>
+            <div class="site-control">
+              <span class="site-host" id="current-host">loading...</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="site-toggle" checked>
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Site Rules</h3>
+          <div class="site-rules-list" id="site-rules-list">
+            <div class="empty-state">No per-site rules configured</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bot Tab: AI Features -->
+      <div class="panel" id="panel-bot">
+        <div class="section">
+          <div id="ai-no-key" class="ai-notice">
+            <p>Enter your Claude API key in Settings to enable AI features.</p>
+          </div>
+
+          <div id="ai-features" class="hidden">
+            <div class="ai-feature">
+              <h4>Generate Word List</h4>
+              <p class="ai-desc">AI generates profanity words for a topic or language.</p>
+              <div class="ai-input-row">
+                <input type="text" id="ai-gen-topic" placeholder="e.g., gaming slang, workplace">
+                <button id="ai-gen-btn" class="btn btn-primary btn-sm">Generate</button>
+              </div>
+              <div id="ai-gen-result" class="ai-result hidden"></div>
+            </div>
+
+            <div class="ai-feature">
+              <h4>Variant Suggestions</h4>
+              <p class="ai-desc">AI suggests leet speak and evasion variants for a word.</p>
+              <div class="ai-input-row">
+                <input type="text" id="ai-variant-word" placeholder="e.g., shit">
+                <button id="ai-variant-btn" class="btn btn-primary btn-sm">Suggest</button>
+              </div>
+              <div id="ai-variant-result" class="ai-result hidden"></div>
+            </div>
+
+            <div class="ai-feature">
+              <h4>Creative Substitutes</h4>
+              <p class="ai-desc">AI suggests fun replacement words.</p>
+              <div class="ai-input-row">
+                <input type="text" id="ai-sub-word" placeholder="e.g., fuck">
+                <button id="ai-sub-btn" class="btn btn-primary btn-sm">Suggest</button>
+              </div>
+              <div id="ai-sub-result" class="ai-result hidden"></div>
+            </div>
+
+            <div class="ai-feature">
+              <h4>Context Check</h4>
+              <p class="ai-desc">AI checks if a word is used offensively in context.</p>
+              <div class="ai-warning">⚠️ Sends page text to Claude API</div>
+              <div class="ai-input-row">
+                <textarea id="ai-context-text" rows="3" placeholder="Paste text to check..."></textarea>
+              </div>
+              <button id="ai-context-btn" class="btn btn-primary btn-sm">Check Context</button>
+              <div id="ai-context-result" class="ai-result hidden"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gear Tab: Settings -->
+      <div class="panel" id="panel-gear">
+        <div class="section">
+          <h3>Languages</h3>
+          <div class="lang-list">
+            <label class="lang-item">
+              <input type="checkbox" data-lang="en" checked> English
+            </label>
+            <label class="lang-item">
+              <input type="checkbox" data-lang="hi"> Hindi / Hinglish
+            </label>
+            <label class="lang-item">
+              <input type="checkbox" data-lang="ta"> Tamil
+            </label>
+            <label class="lang-item">
+              <input type="checkbox" data-lang="te"> Telugu
+            </label>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Parental PIN Lock</h3>
+          <div class="pin-settings">
+            <label class="toggle-row">
+              <span>Enable PIN lock</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="pin-enabled-toggle">
+                <span class="toggle-slider"></span>
+              </label>
+            </label>
+            <div id="pin-set-section" class="hidden">
+              <div class="add-word-form">
+                <input type="password" id="set-pin-input" maxlength="6" placeholder="New PIN (4-6 digits)" autocomplete="off">
+                <button id="set-pin-btn" class="btn btn-primary btn-sm">Set PIN</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Claude API Key</h3>
+          <div class="api-key-section">
+            <input type="password" id="api-key-input" placeholder="sk-ant-..." autocomplete="off">
+            <button id="save-api-key" class="btn btn-primary btn-sm">Save</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>Display</h3>
+          <label class="toggle-row">
+            <span>Show badge count</span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="badge-toggle" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </label>
+        </div>
+
+        <div class="section">
+          <h3>Data</h3>
+          <div class="data-buttons">
+            <button id="export-btn" class="btn btn-outline btn-sm">Export Settings</button>
+            <button id="import-btn" class="btn btn-outline btn-sm">Import Settings</button>
+            <input type="file" id="import-file" accept=".json" class="hidden">
+            <button id="reset-btn" class="btn btn-danger btn-sm">Reset All</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-bar">
+      <div class="filter-count">
+        <span id="filter-count-num">0</span> filtered on this page
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="global-toggle" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

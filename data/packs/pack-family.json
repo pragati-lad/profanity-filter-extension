@@ -1,0 +1,33 @@
+{
+  "id": "family",
+  "name": "Family Friendly",
+  "description": "Strictest filtering for young children. Blocks all profanity, sexual content, slurs, and crude language.",
+  "strength": 1,
+  "filterMode": "replace",
+  "additionalWords": [
+    {"word": "sex", "severity": 1, "variants": ["s3x"], "substitute": "topic"},
+    {"word": "nude", "severity": 1, "variants": ["n00d", "nud3"], "substitute": "bare"},
+    {"word": "naked", "severity": 1, "variants": ["nak3d", "n4ked"], "substitute": "bare"},
+    {"word": "kill", "severity": 1, "variants": ["k1ll"], "substitute": "defeat"},
+    {"word": "murder", "severity": 1, "variants": ["m0rder", "murd3r"], "substitute": "crime"},
+    {"word": "die", "severity": 1, "variants": ["d13"], "substitute": "fall"},
+    {"word": "dead", "severity": 1, "variants": ["d3ad"], "substitute": "gone"},
+    {"word": "drug", "severity": 1, "variants": ["dr0g"], "substitute": "substance"},
+    {"word": "alcohol", "severity": 1, "variants": ["4lcohol"], "substitute": "beverage"},
+    {"word": "beer", "severity": 1, "variants": ["b33r"], "substitute": "drink"},
+    {"word": "wine", "severity": 1, "variants": ["w1ne"], "substitute": "drink"},
+    {"word": "vodka", "severity": 1, "variants": ["v0dka"], "substitute": "drink"},
+    {"word": "whiskey", "severity": 1, "variants": ["wh1skey"], "substitute": "drink"},
+    {"word": "cigarette", "severity": 1, "variants": ["c1garette"], "substitute": "item"},
+    {"word": "smoke", "severity": 1, "variants": ["sm0ke"], "substitute": "puff"},
+    {"word": "weed", "severity": 1, "variants": ["w33d"], "substitute": "plant"},
+    {"word": "marijuana", "severity": 1, "variants": ["mar1juana"], "substitute": "plant"},
+    {"word": "stupid", "severity": 1, "variants": ["stup1d", "st00pid"], "substitute": "silly"},
+    {"word": "idiot", "severity": 1, "variants": ["1diot", "id1ot"], "substitute": "silly person"},
+    {"word": "dumb", "severity": 1, "variants": ["d0mb"], "substitute": "silly"},
+    {"word": "shut up", "severity": 1, "variants": ["shutup", "sh0tup"], "substitute": "be quiet"},
+    {"word": "loser", "severity": 1, "variants": ["los3r", "l0ser"], "substitute": "person"},
+    {"word": "hate", "severity": 1, "variants": ["h4te", "h8"], "substitute": "dislike"},
+    {"word": "ugly", "severity": 1, "variants": ["0gly"], "substitute": "different"}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "classroom",
+  "name": "Classroom / School",
+  "description": "Designed for school environments. Blocks profanity, slurs, cyberbullying terms, and inappropriate content.",
+  "strength": 1,
+  "filterMode": "blur",
+  "additionalWords": [
+    {"word": "nerd", "severity": 1, "variants": ["n3rd"], "substitute": "smart person"},
+    {"word": "geek", "severity": 1, "variants": ["g33k"], "substitute": "smart person"},
+    {"word": "freak", "severity": 1, "variants": ["fr34k", "freek"], "substitute": "different person"},
+    {"word": "weirdo", "severity": 1, "variants": ["w3irdo", "weird0"], "substitute": "unique person"},
+    {"word": "fatso", "severity": 2, "variants": ["f4tso", "fats0"], "substitute": "person"},
+    {"word": "fatty", "severity": 2, "variants": ["f4tty"], "substitute": "person"},
+    {"word": "skinny", "severity": 1, "variants": ["sk1nny"], "substitute": "slim"},
+    {"word": "bully", "severity": 1, "variants": ["b0lly", "bull1"], "substitute": "mean person"},
+    {"word": "snitch", "severity": 1, "variants": ["sn1tch", "sn!tch"], "substitute": "reporter"},
+    {"word": "tattletale", "severity": 1, "variants": ["t4ttletale"], "substitute": "reporter"},
+    {"word": "teacher's pet", "severity": 1, "variants": ["teachers pet"], "substitute": "good student"},
+    {"word": "tryhard", "severity": 1, "variants": ["try h4rd"], "substitute": "dedicated"},
+    {"word": "noob", "severity": 1, "variants": ["n00b", "newb", "n3wb"], "substitute": "beginner"},
+    {"word": "trash", "severity": 1, "variants": ["tr4sh"], "substitute": "not great"},
+    {"word": "cheater", "severity": 1, "variants": ["ch34ter", "cheat3r"], "substitute": "unfair player"},
+    {"word": "thot", "severity": 2, "variants": ["th0t", "tho7"], "substitute": "person"},
+    {"word": "simp", "severity": 1, "variants": ["s1mp"], "substitute": "admirer"},
+    {"word": "sus", "severity": 1, "variants": ["s0s"], "substitute": "suspicious"},
+    {"word": "bruh", "severity": 1, "variants": [], "substitute": "friend"},
+    {"word": "cringe", "severity": 1, "variants": ["cr1nge"], "substitute": "awkward"},
+    {"word": "salty", "severity": 1, "variants": ["s4lty"], "substitute": "upset"},
+    {"word": "roast", "severity": 1, "variants": ["r04st"], "substitute": "tease"},
+    {"word": "cyberbully", "severity": 2, "variants": ["cyb3rbully"], "substitute": "online harasser"}
+  ]
+}
