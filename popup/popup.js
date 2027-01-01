@@ -148,8 +148,8 @@
       btn.classList.toggle('active', btn.dataset.mode === settings.filterMode);
     });
 
-    // Strength
-    $('#strength-slider').value = settings.strength;
+    // Strength — slider goes 1(light)→3(strict), internal value is inverted: 4 - slider
+    $('#strength-slider').value = 4 - settings.strength;
     updateStrengthLabels(settings.strength);
 
     // Packs
@@ -169,7 +169,8 @@
   });
 
   $('#strength-slider').addEventListener('input', async (e) => {
-    const val = parseInt(e.target.value);
+    const sliderVal = parseInt(e.target.value);
+    const val = 4 - sliderVal; // Invert: slider 1→strength 3(light), slider 3→strength 1(strict)
     settings.strength = val;
     updateStrengthLabels(val);
     await Storage.saveSettings(settings);
