@@ -1,5 +1,9 @@
 <img src="cover.png" alt="shuuu! - Profanity Filter Extension" width="100%">
 
+*shuuuuuu...............*
+
+---
+
 ## Usage
 
 - Click the extension icon to open the popup with 5 tabs:
@@ -54,6 +58,3 @@ Requires your own Claude API key. All non-AI features work fully offline.
 | Creative Substitutes | AI suggests fun replacement words |
 | Context Check | AI analyzes if a word is used offensively or innocently |
 
----
-
-*shuuuuuu...............*
