@@ -181,12 +181,6 @@
     $$('.strength-label').forEach(l => {
       l.classList.toggle('active', parseInt(l.dataset.val) === val);
     });
-    const descs = {
-      1: 'Filters all profanity (mild, moderate, severe)',
-      2: 'Filters moderate and severe profanity',
-      3: 'Filters only severe profanity'
-    };
-    $('#strength-desc').textContent = descs[val] || '';
   }
 
   $$('[data-pack]').forEach(cb => {
