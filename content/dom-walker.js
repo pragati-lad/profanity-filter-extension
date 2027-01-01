@@ -3,7 +3,7 @@
  * Traverses text nodes and filters profanity, watching for dynamic content.
  */
 
-const PF_DOMWalker = (() => {
+var PF_DOMWalker = (() => {
   let observer = null;
   let isFiltering = false;
   let filterMode = 'censor';
@@ -363,6 +363,3 @@ const PF_DOMWalker = (() => {
   };
 })();
 
-if (typeof globalThis !== 'undefined') {
-  globalThis.PF_DOMWalker = PF_DOMWalker;
-}

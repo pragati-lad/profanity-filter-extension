@@ -3,7 +3,7 @@
  * Builds regex patterns that detect leet speak, spacing evasion, and mixed case.
  */
 
-const PF_Matcher = (() => {
+var PF_Matcher = (() => {
   // Map<string, {regex: RegExp, severity: number, substitute: string|null, word: string}>
   let compiledPatterns = new Map();
   let allowlist = new Set();
@@ -267,6 +267,3 @@ const PF_Matcher = (() => {
   };
 })();
 
-if (typeof globalThis !== 'undefined') {
-  globalThis.PF_Matcher = PF_Matcher;
-}
