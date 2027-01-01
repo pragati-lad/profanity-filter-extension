@@ -1,4 +1,4 @@
-<img src="preview.png" alt="shuuu! - Profanity Filter Extension" width="100%">
+<img src="banner.png" alt="shuuu! - Profanity Filter Extension" width="100%">
 
 ## Usage
 
