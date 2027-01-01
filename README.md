@@ -33,8 +33,6 @@
 ├── data/
 │   ├── words-en.json          # English profanity (~100 words)
 │   ├── words-hi.json          # Hindi / Hinglish
-│   ├── words-ta.json          # Tamil
-│   ├── words-te.json          # Telugu
 │   ├── allowlist.json         # False-positive prevention (class, assassin, etc.)
 │   └── packs/                 # Pre-made filter packs
 │       ├── pack-family.json
