@@ -28,9 +28,7 @@
     // Language files
     const langMap = {
       en: 'data/words-en.json',
-      hi: 'data/words-hi.json',
-      ta: 'data/words-ta.json',
-      te: 'data/words-te.json'
+      hi: 'data/words-hi.json'
     };
 
     const languages = settings.languages || ['en'];
