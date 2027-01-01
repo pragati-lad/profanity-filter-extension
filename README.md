@@ -1,9 +1,5 @@
 <img src="cover.png" alt="shuuu! - Profanity Filter Extension" width="100%">
 
-*shuuuuuu...............*
-
----
-
 ## Usage
 
 - Click the extension icon to open the popup with 5 tabs:
