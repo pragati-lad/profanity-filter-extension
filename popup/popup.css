@@ -20,8 +20,8 @@
   --warning: #ffb74d;
   --border: #e8ddf5;
   --border-card: #ede4f7;
-  --radius: 14px;
-  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-sm: 14px;
   --shadow: 0 2px 8px rgba(120, 90, 180, 0.08);
   --shadow-hover: 0 4px 14px rgba(120, 90, 180, 0.14);
   --transition: 0.2s ease;
@@ -41,6 +41,12 @@ body {
   font-size: 13px;
   background: var(--bg);
   color: var(--text);
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+html {
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -624,7 +630,7 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: pointer;
   inset: 0;
   background: var(--border);
-  border-radius: 22px;
+  border-radius: 24px;
   transition: var(--transition);
 }
 
