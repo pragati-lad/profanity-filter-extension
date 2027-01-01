@@ -1,14 +1,4 @@
-<p align="center">
-  <img src="preview.png" alt="shuuu! - Profanity Filter Extension" width="100%">
-</p>
-
-## Installation
-
-1. Clone this repo or download as ZIP.
-2. Open `chrome://extensions` in Chrome.
-3. Enable **Developer mode** (top right).
-4. Click **Load unpacked** and select the project folder.
-5. The shield icon appears in your toolbar — click it to configure.
+<img src="preview.png" alt="shuuu! - Profanity Filter Extension" width="100%">
 
 ## Usage
 
@@ -63,13 +53,6 @@ Requires your own Claude API key. All non-AI features work fully offline.
 | Variant Suggestions | AI suggests leetspeak and evasion spellings to catch |
 | Creative Substitutes | AI suggests fun replacement words |
 | Context Check | AI analyzes if a word is used offensively or innocently |
-
-## Contributing
-
-1. Fork the repo.
-2. Create a branch: `git checkout -b my-feature`
-3. Commit changes and push.
-4. Open a pull request.
 
 ---
 
