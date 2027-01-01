@@ -1,10 +1,51 @@
 /**
  * Profanity Filter - Content Script Entry Point
  * Loads settings, compiles word lists, wires up matcher + DOM walker.
+ * Uses chrome.storage directly to avoid cross-script scoping issues.
  */
 
 (async () => {
   let currentSettings = null;
+
+  const DEFAULTS = {
+    enabled: true, filterMode: 'censor', strength: 2,
+    languages: ['en'], pinHash: null, pinEnabled: false,
+    claudeApiKey: '', aiContextCheck: false, showBadgeCount: true,
+    activePackIds: [], siteRules: {}
+  };
+
+  /** Read from chrome.storage.sync */
+  async function getSync(key, fallback) {
+    const r = await chrome.storage.sync.get(key);
+    return r[key] !== undefined ? r[key] : fallback;
+  }
+
+  /** Read from chrome.storage.local */
+  async function getLocal(key, fallback) {
+    const r = await chrome.storage.local.get(key);
+    return r[key] !== undefined ? r[key] : fallback;
+  }
+
+  /** Get merged settings */
+  async function getSettings() {
+    const s = await getSync('pf_settings', {});
+    return { ...DEFAULTS, ...s };
+  }
+
+  /** Get custom words */
+  async function getCustomWords() {
+    return getLocal('pf_customWords', []);
+  }
+
+  /** Get custom allowlist */
+  async function getAllowlistCustom() {
+    return getLocal('pf_allowlistCustom', []);
+  }
+
+  /** Save custom words */
+  async function saveCustomWords(words) {
+    await chrome.storage.local.set({ pf_customWords: words });
+  }
 
   /**
    * Fetch a JSON data file from the extension
@@ -25,7 +66,6 @@
   async function loadWordLists(settings) {
     const lists = [];
 
-    // Language files
     const langMap = {
       en: 'data/words-en.json',
       hi: 'data/words-hi.json'
@@ -40,13 +80,11 @@
     const langResults = await Promise.all(langPromises);
     lists.push(...langResults);
 
-    // Custom words
-    const customWords = await PF_Storage.getCustomWords();
+    const customWords = await getCustomWords();
     if (customWords.length > 0) {
       lists.push(customWords);
     }
 
-    // Active packs
     const packIds = settings.activePackIds || [];
     const packMap = {
       family: 'data/packs/pack-family.json',
@@ -72,7 +110,7 @@
   async function loadAllowlist() {
     const [builtIn, custom] = await Promise.all([
       loadJSON('data/allowlist.json'),
-      PF_Storage.getAllowlistCustom()
+      getAllowlistCustom()
     ]);
     return [...(builtIn || []), ...(custom || [])];
   }
@@ -86,7 +124,7 @@
     if (siteRules[hostname] !== undefined) {
       return siteRules[hostname];
     }
-    return true; // Default: enabled
+    return true;
   }
 
   /**
@@ -94,24 +132,17 @@
    */
   async function initialize() {
     try {
-      currentSettings = await PF_Storage.getSettings();
+      currentSettings = await getSettings();
 
-      // Check global toggle
       if (!currentSettings.enabled) return;
-
-      // Check site-specific rule
       if (!isSiteEnabled(currentSettings)) return;
 
-      // Load word lists and allowlist
       const [wordLists, allowlist] = await Promise.all([
         loadWordLists(currentSettings),
         loadAllowlist()
       ]);
 
-      // Compile patterns
       PF_Matcher.compile(wordLists, allowlist, currentSettings.strength);
-
-      // Start DOM filtering
       PF_DOMWalker.init(currentSettings.filterMode);
     } catch (err) {
       console.error('[Profanity Filter] Initialization error:', err);
@@ -124,13 +155,11 @@
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     switch (message.type) {
       case 'SETTINGS_UPDATED': {
-        // Re-initialize with new settings
         initialize().then(() => sendResponse({ ok: true }));
-        return true; // async response
+        return true;
       }
       case 'TOGGLE_FILTER': {
-        const on = message.enabled;
-        if (on) {
+        if (message.enabled) {
           initialize().then(() => sendResponse({ ok: true }));
         } else {
           PF_DOMWalker.setEnabled(false);
@@ -144,7 +173,7 @@
       }
       case 'REFILTER': {
         (async () => {
-          currentSettings = await PF_Storage.getSettings();
+          currentSettings = await getSettings();
           const [wordLists, allowlist] = await Promise.all([
             loadWordLists(currentSettings),
             loadAllowlist()
@@ -157,16 +186,14 @@
       }
       case 'ADD_WORD': {
         (async () => {
-          const words = await PF_Storage.getCustomWords();
-          const newWord = {
+          const words = await getCustomWords();
+          words.push({
             word: message.word,
             severity: message.severity || 3,
             variants: [],
             substitute: message.substitute || null
-          };
-          words.push(newWord);
-          await PF_Storage.saveCustomWords(words);
-          // Re-initialize
+          });
+          await saveCustomWords(words);
           await initialize();
           sendResponse({ ok: true });
         })();
